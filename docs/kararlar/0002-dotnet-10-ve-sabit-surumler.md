@@ -27,6 +27,6 @@ Paket sürümleri için:
 - Uyarıların hata sayılması küçük sorunların birikmesini engelliyor, ama yeni bir paket uyarı üretirse derleme durur.
   Bu bilinçli bir tercih.
 
-## Mülakatta
+## Kısaca
 "LTS sürümünde kaldım, çünkü bir ürün ekibi genelde öyle yapar. Paket sürümlerini tek dosyada topladım; altı proje hep
 aynı sürümle derleniyor, uyarılar da hata sayılıyor."

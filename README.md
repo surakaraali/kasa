@@ -4,9 +4,9 @@
 eşleşiyor, muhasebe programına (Türkiye'de yaygın ERP'lere benzeyen bir test ERP'si) aktarılıyor ve sorular bir yapay zekâ asistanına
 sorulabiliyor.
 
-> Bu bir pratik projesi. Bankalar ve ERP test için kurgulandı, bütün veriler örnek veridir.
+> Bireysel teknik becerilerimi geliştirmek için yaptığım bir proje. Bankalar ve ERP test için kurgulandı, bütün veriler örnek veridir.
 
-**Durum:** Sprint 0–6 tamamlandı, Sprint 7 (sunum ve prova) sürüyor: iki banka, eşleştirme, RabbitMQ ile ERP aktarımı, web arayüzü, canlı panel, yapay zekâ asistanı, uçtan uca izleme; 18 hata senaryosu testli, 500 bin hareketle ölçüldü. Plan ve sprintler: [docs/PLAN.md](docs/PLAN.md)
+**Durum:** Sprint 0–7 tamamlandı: iki banka, eşleştirme, RabbitMQ ile ERP aktarımı, web arayüzü, canlı panel, yapay zekâ asistanı, uçtan uca izleme; 18 hata senaryosu testli, 500 bin hareketle ölçüldü. Plan ve sprintler: [docs/PLAN.md](docs/PLAN.md)
 
 ## Mimari
 

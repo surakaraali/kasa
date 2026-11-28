@@ -28,7 +28,7 @@ sağlık ucu. `/alive` sadece sürecin cevap verdiğini söylüyor; `/health` he
 - Serilog'un zengin hedefleri yok; gerekirse Serilog OpenTelemetry'ye yazacak şekilde sonradan eklenebilir.
 - Aspire paneli yerelde kimliksiz ve sadece 127.0.0.1'de.
 
-## Mülakatta
+## Kısaca
 "Planda Serilog vardı, OpenTelemetry'ye geçtim, çünkü sorun loglarda değil süreçler arasındaydı. Eşleşmeyi yapan isteğin
 izini outbox satırına yazıp yayında devam ettirdim; böylece tıklamadan ERP fişine kadar tek bir iz var. Sağlık kontrollerinde
 'degraded' ile 'unhealthy'yi ayırdım: Redis kapalıyken uygulama çalışıyor, bunu kapalı gibi göstermek yanlış alarm olur."

@@ -28,6 +28,6 @@ istekleri arşivliyor: hesap ve hareket çağrıları. Anahtar çağrıları eti
 - MongoDB kapalıyken senkron çalışıyor (testli). Bu sırada her banka çağrısı en fazla 1 saniye gecikiyor.
 - shortcut: arşiv yazımı banka çağrısının yolunda. Yük artarsa sınırlı bir kuyruğa (Channel) alınıp arka planda yazılmalı.
 
-## Mülakatta
+## Kısaca
 "MongoDB'yi asıl veri için değil, şekli belirsiz, bir kez yazılan ve kendiliğinden silinmesi gereken ham cevaplar için
 kullandım. Arşive neyin girmediğine de dikkat ettim: anahtar çağrıları ve istek başlıkları hiç yazılmıyor."

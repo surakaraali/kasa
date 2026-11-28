@@ -32,7 +32,7 @@ Arayüz Next.js ile yazıldı. Üç soru vardı: erişim anahtarı tarayıcıda 
 - shortcut: SignalR grupları tek süreçte. Birden çok API örneğinde Redis backplane (`AddStackExchangeRedis`) eklenmeli.
 - Sunucu tarafında çizilen (SSR) sayfa yok; hepsi oturum açmış kullanıcıya özel, statik kabuk ve istemci tarafı veri.
 
-## Mülakatta
+## Kısaca
 "Erişim anahtarını bellekte, yenileme anahtarını httpOnly çerezde tuttum. API'yi Next'in arkasına aldım, böylece çerez aynı site
 çerezi ve CORS gerekmiyor. Yenileme anahtarı tek kullanımlık olduğu için aynı anda iki yenileme isteği bütün oturumları
 kapatırdı; bunu tek paylaşılan istekle çözdüm. Canlı güncellemede SignalR sadece 'değişti' diyor, veri yine yetkili API'den geliyor."

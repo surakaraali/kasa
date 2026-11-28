@@ -45,7 +45,7 @@ Erişim anahtarı süresi dolduysa (401) bir kez yenilenip tekrar deneniyor. Tut
 - Bankaya otomatik yeniden deneme (Polly) eklenmedi; bir sonraki çalışma zaten yeniden deneme. Kullanıcı "şimdi çek"e
   basıp hata alırsa sebebini görüyor.
 
-## Mülakatta
+## Kısaca
 "Çift kaydı kilide değil veritabanına bağladım. Kilit sadece boşa iş yapılmasını önlüyor; Redis'i kapatıp altı senkronu aynı
 anda çalıştıran bir testim var, her hareket bir kez yazılıyor. Banka hatalarını üçe ayırdım: geçici olan tekrar denenir,
 kalıcı olan kullanıcıdan yeniden bağlanmasını ister, bozuk veri hiç kaydedilmez."
