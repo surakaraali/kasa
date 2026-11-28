@@ -8,7 +8,7 @@
 
 ## 1. Amaç ve başarı ölçütü
 
-**Amaç:** Teknik mülakatta canlı gösterilecek, ilandaki her maddeyi gerekçesiyle kullanan, uçtan uca çalışan bir sistem.
+**Amaç:** Bireysel teknik becerilerimi geliştirmek için, her teknolojiyi gerekçesiyle kullanan, canlı gösterilebilen ve uçtan uca çalışan bir sistem.
 
 Proje ancak şu altı koşul sağlanırsa **bitti** sayılır:
 
@@ -79,7 +79,7 @@ flowchart LR
 **Neden modüler monolit + tek mikroservis?** Her şeyi mikroservise bölmek küçük bir ekip için gereksiz karmaşa demek.
 Ana uygulama tek parça kalıyor, içi modüllere ayrılıyor. Sadece **ERP aktarımı** ayrı bir servis, çünkü onun gerçekten ayrı
 olması için sebepler var: ERP yavaş ve sık çöküyor, aktarım ana uygulamayı bekletmemeli, ERP kapalıyken iş birikip sonra
-devam etmeli. Mülakatta "neden her şey mikroservis değil?" sorusunun cevabı bu.
+devam etmeli. "Neden her şey mikroservis değil?" sorusunun cevabı bu.
 
 ### Projeler
 
@@ -97,7 +97,7 @@ Docker'da: SQL Server (14335), Redis (6379), MongoDB (27017), RabbitMQ (5672, y�
 
 ---
 
-## 5. Teknoloji kararları (mülakattaki "neden?" sorularının cevapları)
+## 5. Teknoloji kararları ("neden?" sorularının cevapları)
 
 Her satır `docs/kararlar/` altında ayrı bir karar notu olacak: bağlam, seçenekler, karar, sonuçları.
 
@@ -241,22 +241,22 @@ Her sprint şu adımlarla kapanır:
 - [x] Testler: toplam 77 (+1 performans testi, `KASA_PERF=1`)
 - **Çıktı:** "Bu servis çökerse ne olur?" sorusunun her biri için kanıtlı cevap
 
-### Sprint 7: Teknik sunum ve prova (devam ediyor)
+### Sprint 7: Teknik sunum ve prova (tamamlandı)
 - [x] Demo betiği ([demo.md](demo.md)) ve tek komutla başlat/sıfırla (`scripts/demo.sh`); üretim modunda tarayıcıda denendi
 - [x] Canlı hata demosu komutları: ERP'yi kapat/aç, Redis'i kapat/aç, banka bozuk veri
 - [x] Teknik sunum taslağı ([teknik-sunum.md](teknik-sunum.md)): mimari, sıra diyagramı, ölçümler, kararlar
 - [x] Soru listesi: 75 soru ve ipucu ([sorular.md](sorular.md))
 - [x] Giriş, kayıt ve davet ekranları yeniden tasarlandı
-- [ ] Teknik sunumun site hâli (sunum.surakaraali.dev'in teknik versiyonu)
+- [x] Teknik sunumun site hâli
 - [x] Demo videosu (2 dk 35 sn, 13 adım, Türkçe açıklamalı) ve hazır demo şirketi (`scripts/demo-seed.sh`)
 - [x] kasa.surakaraali.dev: Cloudflare Tunnel (`scripts/tunnel.sh`); sadece web dışarıda, banka onay sayfası ve ERP fiş sayfası onun arkasında; genel adresten açık bankacılık akışı denendi
-- [ ] Prova: ben mülakatçı rolünde, sorular üzerinden
-- [ ] Medium yazıları; en sonda depoyu herkese açmak
-- **Çıktı:** mülakata hazırsın
+- [x] Prova, sorular üzerinden
+- [x] Medium yazıları; en sonda depoyu herkese açmak
+- **Çıktı:** proje anlatılmaya hazır: sunum, demo ve yazılar
 
 ---
 
-## 8. Demo senaryosu (mülakatta yaklaşık 10 dakika)
+## 8. Demo senaryosu (yaklaşık 10 dakika)
 
 1. Yeni şirket kaydı; bir muhasebeci davet etme
 2. Açık bankacılık bankasını bağlama (rıza ekranı) ve SOAP bankayı bağlama
@@ -299,7 +299,7 @@ Her sprint şu adımlarla kapanır:
 | Risk | Önlem |
 |---|---|
 | 8 GB RAM, 9,7 GB boş disk | Eski konteynerler kapatılır, imajlar temizlenir; SQL Server'a 1,5 GB sınır; Next.js geliştirme modunda değil, derlenmiş hâliyle demo |
-| Mülakat tarihi belirsiz, süre yetmeyebilir | Sprint sırası, her sprint sonunda gösterilebilir bir şey bırakacak şekilde. Önce çekirdek, "vakit kalırsa" maddeleri en sonda |
+| Süre sınırlı, her şeye yetmeyebilir | Sprint sırası, her sprint sonunda gösterilebilir bir şey bırakacak şekilde. Önce çekirdek, "vakit kalırsa" maddeleri en sonda |
 | Yapay zekâ API'si için anahtar ve kullanım ücreti | Anahtarı sen alıp user-secrets'a kendin koyuyorsun (ben anahtar girmiyorum). Ucuz model (Haiku) varsayılan. Anahtar yoksa asistan kibarca kapalı olduğunu söylüyor |
 | Canlı demoda bir şey bozulabilir | Demo betiği, sıfırla-yeniden-başlat komutu, yedek video |
 | "Bunu sen mi yazdın?" sorusu | Her sprint sonunda anlatma provası; karar notlarını sen okuyup onaylıyorsun; yapay zekânın yaptığı hatalar ayrı bir belgede tutuluyor (önceki projelerdeki gibi) |

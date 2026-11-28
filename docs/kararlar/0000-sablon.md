@@ -4,7 +4,7 @@
 - **Tarih:** YYYY-AA-GG
 
 ## Bağlam
-Hangi sorunu çözüyoruz? Hangi kısıtlar var (süre, makine, ekip, ilan)?
+Hangi sorunu çözüyoruz? Hangi kısıtlar var (süre, makine, ekip)?
 
 ## Seçenekler
 1. **Seçenek A:** artıları, eksileri
@@ -16,5 +16,5 @@ Hangisini seçtik ve tek cümleyle neden.
 ## Sonuçları
 Bu kararla neyi kabul ettik? Neyi kolaylaştırdı, neyi zorlaştırdı? Ne olursa bu kararı yeniden düşünürüz?
 
-## Mülakatta
+## Kısaca
 "Neden X?" diye sorulursa iki cümlelik cevap.

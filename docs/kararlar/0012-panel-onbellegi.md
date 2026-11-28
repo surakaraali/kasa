@@ -31,6 +31,6 @@ diliminde gönderirse göndersin gün doğru.
   isteği başına birincil anahtardan tek okuma.
 - Kalan sınır: değişiklik kaydedildikten sonra, sayaç artmadan süreç düşerse önbellek en çok 10 dakika eski kalabilir.
 
-## Mülakatta
+## Kısaca
 "Önbelleği silmek yerine sürümledim: değişiklik sayacı artırıyor, anahtar sürümü içeriyor. Silme ile yeniden yazma arasındaki
 yarış böylece ortadan kalkıyor ve 'ne zaman geçersiz kılarım' sorusu tek bir sayaca iniyor."

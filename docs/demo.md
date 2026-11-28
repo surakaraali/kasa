@@ -1,6 +1,6 @@
 # Demo betiği (yaklaşık 10 dakika)
 
-## Hazırlık (mülakattan 15 dakika önce)
+## Hazırlık (demodan 15 dakika önce)
 
 ```bash
 scripts/demo.sh reset      # her şeyi durdurur, veritabanını boşaltır, üretim modunda yeniden başlatır (~30 sn)
@@ -115,7 +115,7 @@ curl -s -X POST localhost:5102/mock/klasikbank/fault -H 'content-type: applicati
 
 Hazır: `.demo/kasa-demo.webm`. Kendi sesinle anlatımlı bir kayıt istersen aynı akışı Cmd+Shift+5 ile kaydedebilirsin.
 
-## Mülakatta canlı anlar
+## Canlı anlar
 
 Test bankası ve test ERP'si sadece bu bilgisayardan yönetiliyor; sunum sırasında ayrı bir terminalden:
 
@@ -126,6 +126,6 @@ scripts/demo-olay.sh erp-ac      # 40 sn içinde açın; bekleyen fiş tek kez y
 ```
 
 Test bankası ve test ERP'si verilerini bellekte tutar. Servisler yeniden başlarsa (bilgisayar yeniden açılırsa)
-AcikBank bağlantısı "Yeniden bağlanmalı" olur ve test ERP'sinin fiş numaraları baştan başlar. Mülakat sabahı temiz
+AcikBank bağlantısı "Yeniden bağlanmalı" olur ve test ERP'sinin fiş numaraları baştan başlar. Demodan önce temiz
 bir başlangıç için: `KASA_PUBLIC_URL=https://kasa.surakaraali.dev scripts/demo.sh reset`, ardından aynı adresle
 `scripts/demo-seed.sh`.

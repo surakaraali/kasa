@@ -44,7 +44,7 @@ gömülmüş talimatlara uyması (prompt injection) ve maliyetin kontrolsüz bü
 - Asistanın cevabı yanlış olabilir; her toplamın hangi dönemi ve filtreyi kapsadığını söylemesi isteniyor ki kullanıcı kontrol edebilsin.
 - shortcut: konuşma sunucuda saklanmıyor, tarayıcı geçmişi her soruda gönderiyor. Uzun konuşmalar ya da denetim kaydı gerekirse sunucuda saklanmalı.
 
-## Mülakatta
+## Kısaca
 "Modele SQL yazdırmadım, sadece okuyan beş araç verdim. Şirket kimliğini araçlar almıyor, kullanıcının token'ından geliyor;
 model ikna edilse bile başka şirkete ulaşamaz. Banka açıklamalarını dış veri sayıp araç sonucunda veri olarak gönderiyorum ve
 IBAN, vergi numarası maskeli gidiyor. Maliyeti tur sınırı, saatlik soru sınırı ve zaman aşımıyla sınırladım; testler sahte bir

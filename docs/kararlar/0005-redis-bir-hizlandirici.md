@@ -34,7 +34,7 @@ için kilit, giriş denemesi sınırı. Redis çökerse ne olmalı?
   asistanın saatlik sınırını korumasız bıraktığı görüldü, çünkü hesap kilidi bu üçünü kapsamıyor. Süreç içi sayaca geçildi.
 - "Redis kapalı" durumu testli: Redis'e ulaşılamazken giriş çalışıyor ve deneme sınırı sayılmaya devam ediyor.
 
-## Mülakatta
+## Kısaca
 "Redis'i hızlandırıcı olarak kullandım. Her kullanım için 'Redis yoksa ne olur?' sorusunun cevabını yazdım. Doğruluğu
 Redis'e değil veritabanına bağladım: çift kaydı benzersizlik kuralı engelliyor, panelin sürümü SQL'de. Redis kapalıyken deneme
 sınırlarını süreç içinde sayıyorum."

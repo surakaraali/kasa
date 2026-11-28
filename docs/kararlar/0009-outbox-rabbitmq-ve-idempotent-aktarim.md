@@ -44,7 +44,7 @@ güvenle taşınacağı.
 - shortcut: gönderilmiş outbox satırları silinmiyor; tablo büyüdüğünde birkaç haftadan eskiler bir işle silinmeli.
 - Aktarılmış bir hareketin eşleşmesi Kasa'da değiştirilemiyor (409). Düzeltme ERP'de, ters fişle yapılır.
 
-## Mülakatta
+## Kısaca
 "Veritabanına kaydedip mesaj yayınlamak iki ayrı işlem, arada çökerse ikisi tutarsız kalır. Outbox ile mesajı aynı işleme
 koydum, yayını ayrı bir döngüye bıraktım. Bu 'en az bir kez' demek; o yüzden tüketiciyi idempotent yaptım: ERP'ye her mesajın
 sabit bir Idempotency-Key'i gidiyor. Geçici hatayı bekleme kuyruğuyla tekrar deniyorum, kalıcı hatayı ölü kuyruğa atıp

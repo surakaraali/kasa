@@ -32,6 +32,6 @@ ERP aktarımının ayrılma sebepleri:
 - Ana uygulamanın modülleri birbirinin tablolarına doğrudan dokunmuyor. İleride bir modülü ayırmak gerekirse sınırı hazır.
 - Bir modülün ağır yükü (ör. senkron) diğerlerini etkileyebilir. Ölçüm bunu gösterirse o modül de ayrılır.
 
-## Mülakatta
+## Kısaca
 "Her şeyi mikroservis yapmadım; ayrı olması gerçekten fayda getiren tek parçayı, yavaş ve güvenilmez ERP'ye yazan kısmı
 ayırdım. Gerisi tek uygulamada ama net modül sınırlarıyla; gerekirse sınır hazır."

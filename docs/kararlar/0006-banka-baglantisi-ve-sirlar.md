@@ -46,7 +46,7 @@ geçmiş hareketler yerinde kalıyor.
 - Bağlantı kaldırılınca sırlar siliniyor, bankadaki rıza iptal ediliyor. Hareketler şirketin kaydı olduğu için kalıyor.
 - Testli: akış uçtan uca, müşteri reddederse, başka tarayıcıdan geri dönüş, saklanan değerin şifreli olması, iptal edilen rıza.
 
-## Mülakatta
+## Kısaca
 "Açık bankacılıkta state ile PKCE'yi birlikte kullandım: state isteği tarayıcıya bağlıyor, PKCE kodu sunucuya. Geri dönüşte
 oturum olmadığı için state'i ayrıca bir çerezle akışı başlatan tarayıcıya bağladım; yoksa saldırgan kendi bağlantısını
 kurbana onaylatabilirdi. Sırlar Data Protection ile şifreli; anahtar halkasının üretimde ayrıca korunması gerektiğini biliyorum."

@@ -1,7 +1,7 @@
 # Sprint sonu soruları
 
 Her sprintin sonunda eklenir. Önce kendi cümlelerinle cevapla, sonra ipucuna bak. İpucu tam cevap değil;
-mülakatta söylenmesi gereken ana fikir.
+anlatırken söylenmesi gereken ana fikir.
 
 ---
 
@@ -505,7 +505,7 @@ iddia etmekten iyidir.
 
 ---
 
-## Sprint 7: Büyük resim (mülakatın son çeyreği için)
+## Sprint 7: Büyük resim
 
 **1. Bu projede en çok neyle gurur duyuyorsun?**
 <details><summary>İpucu</summary>

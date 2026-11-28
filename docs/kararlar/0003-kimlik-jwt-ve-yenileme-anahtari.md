@@ -40,7 +40,7 @@ ile SignalR'ın kullanabileceği bir yapıda olmalı. Şifreleri saklamak, kilit
   olduğunu ekrandan anlamıyor; bunu belgeler ve 15 dakikalık süre söylüyor.
 - İmzalama anahtarı yapılandırmada. Gerçek bir kurulumda bir sır kasasında olmalı ve döndürülmeli.
 
-## Mülakatta
+## Kısaca
 "Şifre ve kilitleme Identity'de, token'lar bende. Erişim anahtarı 15 dakikalık, yenileme anahtarı httpOnly çerezde ve
 tek kullanımlık. Kullanılmış biri tekrar gelirse oturumun tamamını iptal ediyorum, çünkü bu birinin anahtarı kopyaladığı
 anlamına gelir."

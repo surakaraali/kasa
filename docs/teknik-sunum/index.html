@@ -14,7 +14,7 @@
   })();
 </script>
 <style>
-  /* Same family as the interview deck: a quiet page, mono labels, sideways slides. Each technical idea is a small machine that runs. */
+  /* A quiet page, mono labels, sideways slides. Each technical idea is a small machine that runs. */
   :root {
     --paper: #ffffff; --ink: #111111; --body: #2a2a2a; --soft: #4d4d4d; --rule: #d9d9d9; --tint: #f3f3f1;
     --accent: #0f5c4c; --accent-t: #e3f0eb; --selection: #ffe3b3;
@@ -217,6 +217,16 @@
   .proj .tech { color: var(--body); font-size: 13px; }
   .proj .url { color: var(--accent); font-size: 13px; }
   .proj:hover b { color: var(--accent); }
+  /* Database: setup steps beside a terminal that replays real commands with their real output. */
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps code { display: block; margin-top: 4px; font: 400 13px/1.45 var(--mono); color: var(--accent); overflow-wrap: anywhere; }
+  .term-opts { margin-bottom: 10px; }
+  .term { margin: 0; min-height: clamp(250px, 44vh, 400px); padding: 12px 14px; overflow-x: auto; white-space: pre; border-radius: 6px;
+    font: 400 clamp(11px, 1.5vh, 13px)/1.45 var(--mono); color: #d5e2dc; background: #0d1311; }
+  .term .tp { color: #63d6b4; }
+  .term .tc { color: #ffffff; }
+  .term .tk { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: #63d6b4; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
   @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .stat b { display: block; font-weight: 500; font-size: var(--fs-title); line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -283,7 +293,9 @@
   .lp.cur { background: var(--accent-t); border-color: var(--accent); color: var(--accent); }
   .json { margin: 8px 0 0; padding: 8px 10px; background: var(--tint); border-radius: 4px; font: 400 var(--fs-label)/1.5 var(--mono); color: var(--body); white-space: pre-wrap; overflow-wrap: anywhere; }
   .json mark { background: var(--selection); color: var(--ink); padding: 0 2px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; }
+  .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin-top: 20px; }
+  .links .eyebrow { grid-column: 1 / -1; }
+  @media (max-width: 720px) { .links { grid-template-columns: minmax(0, 1fr); } }
   .fine { margin-top: 24px; font-size: var(--fs-label); color: var(--soft); max-width: 72ch; }
   .card { background: var(--tint); border-radius: 8px; padding: 16px 20px; text-decoration: none; display: block; min-width: 0; }
   a.card:hover { color: var(--ink); background: var(--accent-t); }
@@ -308,12 +320,11 @@
     <a href="#slayt-3" data-from="3" data-to="3">Problem</a>
     <a href="#slayt-4" data-from="4" data-to="4">Kullanım</a>
     <a href="#slayt-5" data-from="5" data-to="6">Mimari</a>
-    <a href="#slayt-7" data-from="7" data-to="8">Veri</a>
-    <a href="#slayt-9" data-from="9" data-to="11">Aktarım</a>
-    <a href="#slayt-12" data-from="12" data-to="13">Hata ve ölçüm</a>
-    <a href="#slayt-14" data-from="14" data-to="15">Güvenlik</a>
-    <a href="#slayt-16" data-from="16" data-to="16">Kararlar</a>
-    <a href="#slayt-17" data-from="17" data-to="18">Çalışma</a>
+    <a href="#slayt-7" data-from="7" data-to="9">Veri</a>
+    <a href="#slayt-10" data-from="10" data-to="12">Aktarım</a>
+    <a href="#slayt-13" data-from="13" data-to="14">Güvenlik</a>
+    <a href="#slayt-15" data-from="15" data-to="15">Kararlar</a>
+    <a href="#slayt-16" data-from="16" data-to="17">Çalışma</a>
   </nav>
   <button class="toggle" type="button" aria-label="Açık ya da koyu tema">◐</button>
 </header>
@@ -342,12 +353,11 @@
                   <tr><td><b>Problem</b></td><td>Muhasebecinin her sabahı</td><td><a class="jump" href="#slayt-3" aria-label="Slayt 3">3</a></td></tr>
                   <tr><td><b>Kullanım</b></td><td>Uygulamadan dört kısa kayıt</td><td><a class="jump" href="#slayt-4" aria-label="Slayt 4">4</a></td></tr>
                   <tr><td><b>Mimari</b></td><td>Modüler monolit ve tek ayrı servis</td><td><a class="jump" href="#slayt-5" aria-label="Slayt 5">5</a></td></tr>
-                  <tr><td><b>Veri</b></td><td>İki banka tek kayıt, eşleştirme</td><td><a class="jump" href="#slayt-7" aria-label="Slayt 7">7</a></td></tr>
-                  <tr><td><b>Aktarım</b></td><td>Outbox, kuyruklar, idempotency</td><td><a class="jump" href="#slayt-9" aria-label="Slayt 9">9</a></td></tr>
-                  <tr><td><b>Hata ve ölçüm</b></td><td>Bir parçayı kapatalım, 500 bin hareket</td><td><a class="jump" href="#slayt-12" aria-label="Slayt 12">12</a></td></tr>
-                  <tr><td><b>Güvenlik</b></td><td>Şirket izolasyonu, Sayman</td><td><a class="jump" href="#slayt-14" aria-label="Slayt 14">14</a></td></tr>
-                  <tr><td><b>Kararlar</b></td><td>Ne seçtim, bedeli ne oldu</td><td><a class="jump" href="#slayt-16" aria-label="Slayt 16">16</a></td></tr>
-                  <tr><td><b>Çalışma düzeni</b></td><td>Sprintler, pano ve diğer projelerim</td><td><a class="jump" href="#slayt-17" aria-label="Slayt 17">17</a></td></tr>
+                  <tr><td><b>Veri</b></td><td>Veritabanı, iki banka tek kayıt, eşleştirme</td><td><a class="jump" href="#slayt-7" aria-label="Slayt 7">7</a></td></tr>
+                  <tr><td><b>Aktarım</b></td><td>Outbox, kuyruklar, idempotency</td><td><a class="jump" href="#slayt-10" aria-label="Slayt 10">10</a></td></tr>
+                  <tr><td><b>Güvenlik</b></td><td>Şirket izolasyonu, Sayman</td><td><a class="jump" href="#slayt-13" aria-label="Slayt 13">13</a></td></tr>
+                  <tr><td><b>Kararlar</b></td><td>Ne seçtim, bedeli ne oldu</td><td><a class="jump" href="#slayt-15" aria-label="Slayt 15">15</a></td></tr>
+                  <tr><td><b>Çalışma düzeni</b></td><td>Sprintler, pano ve diğer projelerim</td><td><a class="jump" href="#slayt-16" aria-label="Slayt 16">16</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -502,7 +512,30 @@
     </div>
   </section>
 
-  <!-- 7 İki banka, tek kayıt -->
+  <!-- 7 Veritabanı -->
+  <section class="slide" aria-label="Veritabanı">
+    <div class="inner">
+      <h2 class="title rise">Veritabanı: Docker’da SQL Server, terminalden sorgu</h2>
+      <p class="sub rise">Kurulum dört adım, şemayı EF Core migration’ları kuruyor.</p>
+      <div class="two wide-right block">
+        <ol class="steps stack">
+          <li class="tile rise"><b>Altyapıyı aç</b><code>docker compose up -d</code><span>SQL Server 2022, Redis, MongoDB, RabbitMQ. Portlar yalnız 127.0.0.1’de, veri volume’de kalıcı.</span></li>
+          <li class="tile rise"><b>Şemayı kur</b><code>dotnet ef migrations add Sprint3Erp</code><span>Her sprint bir migration; API açılırken uygulanıyor. 6 migration, 15 tablo.</span></li>
+          <li class="tile rise"><b>Demoyu doldur</b><code>scripts/demo.sh reset &amp;&amp; scripts/demo-seed.sh</code><span>Veritabanını boşaltır, örnek şirketi kurar: 3 kullanıcı, 7 cari, iki banka.</span></li>
+          <li class="tile rise"><b>Sorgula</b><code>scripts/db.sh -f docs/demo-sorgulari.sql</code><span>Konteynerin içindeki sqlcmd ile; şifre ekrana gelmez, .env’den okunur.</span></li>
+        </ol>
+        <figure class="fig rise" data-scene="term" aria-label="Terminal: seçilen komut ve demo veritabanından gerçek çıktısı">
+          <div class="fig-bar"><span class="m">~/kasa</span><button class="replay" type="button">Tekrar oynat</button></div>
+          <div class="fig-body">
+            <div class="opts term-opts"><button class="opt" type="button" data-t="konteyner" aria-pressed="false">Konteynerler</button><button class="opt" type="button" data-t="migration" aria-pressed="false">Migration’lar</button><button class="opt" type="button" data-t="tablolar" aria-pressed="true">Tablolar</button><button class="opt" type="button" data-t="tekil" aria-pressed="false">Tek kayıt</button><button class="opt" type="button" data-t="sirket" aria-pressed="false">Şirket ayrımı</button></div>
+            <pre class="term"><code></code></pre>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 İki banka, tek kayıt -->
   <section class="slide" aria-label="İki banka, tek kayıt">
     <div class="inner">
       <h2 class="title rise">Bozuk veri girmez, aynı hareket iki kez yazılmaz</h2>
@@ -549,7 +582,7 @@ e.Property(t =&gt; t.BankReference)
     </div>
   </section>
 
-  <!-- 8 Eşleştirme -->
+  <!-- 9 Eşleştirme -->
   <section class="slide" aria-label="Eşleştirme kuralları">
     <div class="inner">
       <h2 class="title rise">Kural emin değilse karar vermez</h2>
@@ -577,7 +610,7 @@ e.Property(t =&gt; t.BankReference)
     </div>
   </section>
 
-  <!-- 9 Outbox -->
+  <!-- 10 Outbox -->
   <section class="slide" aria-label="Outbox">
     <div class="inner">
       <h2 class="title rise">Kaydet ve yayınla iki ayrı işlemdir</h2>
@@ -614,7 +647,7 @@ WITH (<i>UPDLOCK, READPAST, ROWLOCK</i>) WHERE PublishedAt IS NULL</pre>
     </div>
   </section>
 
-  <!-- 10 Kuyruklar -->
+  <!-- 11 Kuyruklar -->
   <section class="slide" aria-label="Kuyruklar">
     <div class="inner">
       <h2 class="title rise">Geçici hata bekler, kalıcı hata kişiye gider</h2>
@@ -652,7 +685,7 @@ WITH (<i>UPDLOCK, READPAST, ROWLOCK</i>) WHERE PublishedAt IS NULL</pre>
     </div>
   </section>
 
-  <!-- 11 Idempotency -->
+  <!-- 12 Idempotency -->
   <section class="slide" aria-label="Idempotency">
     <div class="inner">
       <h2 class="title rise">ERP fişi yazdı, cevap yolda kayboldu</h2>
@@ -682,73 +715,7 @@ request.Headers.Add(<i>"Idempotency-Key"</i>, message.ExportId.ToString());</pre
     </div>
   </section>
 
-  <!-- 12 Hata matrisi -->
-  <section class="slide" aria-label="Hata senaryoları">
-    <div class="inner">
-      <h2 class="title rise">Bir parçayı kapatalım</h2>
-      <p class="sub rise">18 hata senaryosunun her biri, gerçek SQL Server, Redis, MongoDB ve RabbitMQ’ya karşı çalışan bir testle kanıtlı.</p>
-      <figure class="fig block rise" id="fail">
-        <div class="fig-bar"><span>Ne kapalı?</span>
-          <span class="opts" role="group" aria-label="Kapatılacak parça" id="fail-opts"></span>
-        </div>
-        <div class="fig-body">
-          <div class="scroll"><table class="t matrix">
-            <thead><tr><th>Giriş</th><th>Banka senkronu</th><th>Panel</th><th>ERP aktarımı</th></tr></thead>
-            <tbody><tr id="fail-row"></tr></tbody>
-          </table></div>
-          <p class="cap" id="fail-note" style="min-height:3em"></p>
-          <p class="proof" id="fail-proof"></p>
-        </div>
-      </figure>
-      <div class="three block">
-        <div class="tile rise"><b>degraded ve unhealthy ayrı</b><span>Redis, MongoDB, RabbitMQ yoksa <span class="m" style="display:inline">/health</span> degraded. SQL Server yoksa unhealthy.</span></div>
-        <div class="tile rise"><b>Doğruluk veritabanında</b><span>Çift kaydı indeks önlüyor, panelin sürümü SQL’de. Redis yalnızca hızlandırıyor.</span></div>
-        <div class="tile rise"><b>Tek iz</b><span>İz outbox satırında saklanıp kuyruk boyunca sürüyor: tıklamadan ERP fişine tek OpenTelemetry izi.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 13 Ölçümler -->
-  <section class="slide" aria-label="Ölçümler">
-    <div class="inner">
-      <h2 class="title rise">500 bin hareketle ölçtüm</h2>
-      <p class="sub rise">Tahmin yerine ölçüm: 7 çalıştırmanın ortancası, 8 GB dizüstü, SQL Server Docker’da.</p>
-      <div class="two wide-left block">
-        <figure class="fig rise" data-scene="perf">
-          <div class="fig-bar"><span>İki karar, iki fark</span><button class="replay" type="button">Tekrar oynat</button></div>
-          <div class="fig-body">
-            <p class="perf-h">250.000. satırdan sonraki sayfa</p><p>Yalnız SQL, indeks <span class="m">(CompanyId, BookedAt, Id)</span></p>
-            <div class="bar-row"><span>OFFSET</span><div class="track"><i data-w="100"></i></div><span class="v" data-n="46.9">0</span></div>
-            <div class="bar-row win"><span>Keyset</span><div class="track"><i data-w="2.77"></i></div><span class="v" data-n="1.3">0</span></div>
-            <p class="perf-h" style="margin-top:16px">Panel</p><p>Canlı güncellemede her ekran veritabanına gitmesin diye</p>
-            <div class="bar-row"><span>Önbelleksiz</span><div class="track"><i data-w="100"></i></div><span class="v" data-n="324.6">0</span></div>
-            <div class="bar-row win"><span>Redis</span><div class="track"><i data-w="0.89"></i></div><span class="v" data-n="2.9">0</span></div>
-            <pre class="code">// Satır atlamaz, indekste son görülen satırın ardına konumlanır.
-rows.Where(t =&gt; t.BookedAt &lt; afterAt
-    || (t.BookedAt == afterAt &amp;&amp; <i>t.Id &lt; afterId</i>));</pre>
-          </div>
-        </figure>
-        <div class="fig rise">
-          <div class="fig-bar"><span>Uçtan uca, ortanca</span></div>
-          <div class="fig-body">
-            <table class="t">
-              <tbody>
-                <tr><td>Hareketler, ilk sayfa</td><td class="m" style="text-align:right">3,3 ms</td></tr>
-                <tr><td>250.000. satır sonrası</td><td class="m" style="text-align:right">3,4 ms</td></tr>
-                <tr><td>Eşleşmeyenler filtresi</td><td class="m" style="text-align:right">3,4 ms</td></tr>
-                <tr><td>Metin araması</td><td class="m" style="text-align:right">4,6 ms</td></tr>
-                <tr><td>Sayman aracı, 1 yıl toplam</td><td class="m" style="text-align:right">45,3 ms</td></tr>
-                <tr><td>500 bin satır yükleme</td><td class="m" style="text-align:right">19,2 sn</td></tr>
-              </tbody>
-            </table>
-            <p class="proof">Önbellek, SQL’deki sürümle geçersiz kılınıyor. Süreler HTTP, sorgu ve JSON dahil; ağ yok.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 14 Güvenlik -->
+  <!-- 13 Güvenlik -->
   <section class="slide" aria-label="Güvenlik">
     <div class="inner">
       <h2 class="title rise">İzolasyonu geliştiricinin hafızasına bırakmadım</h2>
@@ -789,7 +756,7 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
     </div>
   </section>
 
-  <!-- 15 Sayman -->
+  <!-- 14 Sayman -->
   <section class="slide" aria-label="Sayman">
     <div class="inner">
       <h2 class="title rise">Sayman: modele SQL yazdırmadım</h2>
@@ -829,7 +796,7 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
     </div>
   </section>
 
-  <!-- 16 Kararlar -->
+  <!-- 15 Kararlar -->
   <section class="slide" aria-label="Kararlar ve bedelleri">
     <div class="inner">
       <h2 class="title rise">Her kararın bir bedeli var</h2>
@@ -854,7 +821,7 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
     </div>
   </section>
 
-  <!-- 17 Çalışma düzeni -->
+  <!-- 16 Çalışma düzeni -->
   <section class="slide" aria-label="Çalışma düzeni">
     <div class="inner">
       <h2 class="title rise">İşi sprintlere bölüp panodan izledim</h2>
@@ -876,7 +843,7 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
     </div>
   </section>
 
-  <!-- 18 Diğer projeler -->
+  <!-- 17 Diğer projeler -->
   <section class="slide" aria-label="Kasa dışında yaptıklarım">
     <div class="inner">
       <h2 class="title rise">Kasa dışında yaptıklarım</h2>
@@ -914,7 +881,7 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
     </div>
   </section>
 
-  <!-- 19 Kapanış -->
+  <!-- 18 Kapanış -->
   <section class="slide" aria-label="Teşekkürler">
     <div class="inner">
       <h2 class="title rise" style="font-size:var(--fs-display)">Teşekkürler</h2>
@@ -925,8 +892,11 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
         <div class="card rise"><span class="eyebrow">Nasıl çalıştım</span><h3>Önce hata senaryoları</h3><p>Yapay zekâ ile geliştirdim. Kararların gerekçesi karar notlarında, doğruluğu testlerde.</p></div>
       </div>
       <div class="links rise">
-        <a class="mono-link" href="https://medium.com/p/6993870c0bd1" target="_blank" rel="noopener">Yazı: Bir kuruşun bankadan ERP’ye yolculuğu ↗</a>
-        <a class="mono-link" href="https://medium.com/p/f3fd7b07be02" target="_blank" rel="noopener">Yazı: Muhasebe asistanına SQL yazdırmadım ↗</a>
+        <span class="eyebrow">Medium yazılarım</span>
+        <a class="mono-link" href="https://medium.com/p/6993870c0bd1" target="_blank" rel="noopener">Bir kuruşun bankadan ERP’ye yolculuğu: tek fiş garantisi ↗</a>
+        <a class="mono-link" href="https://medium.com/p/f3fd7b07be02" target="_blank" rel="noopener">Muhasebe asistanına SQL yazdırmadım ↗</a>
+        <a class="mono-link" href="https://medium.com/p/b1dd829899d8" target="_blank" rel="noopener">Aynı tahsilat ERP’ye iki kez yazılırsa ne olur? ↗</a>
+        <a class="mono-link" href="https://medium.com/p/a6836c137a26" target="_blank" rel="noopener">Logda hata yok, ama veri de yok ↗</a>
       </div>
       <p class="fine rise">Kasa kendi çalışmam için yaptığım bir pratik projesidir. Bankalar, ERP ve veriler test için kurgulandı.</p>
     </div>
@@ -935,7 +905,7 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
 
 <footer class="controls gutter">
   <div class="progress" aria-hidden="true"></div>
-  <span class="counter" aria-live="polite">01 / 19</span>
+  <span class="counter" aria-live="polite">01 / 18</span>
   <span class="hint">← → ile gezin</span>
   <div class="arrows">
     <button type="button" class="prev" aria-label="Önceki slayt">←</button>
@@ -1274,6 +1244,23 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
     }
   };
 
+  /* Terminal: types the command, then prints the output the demo database really gave. */
+  var TERM = {"konteyner": ["docker compose ps --format \"table {{.Service}}\\t{{.Status}}\"", "SERVICE     STATUS\ndashboard   Up 5 days\nmongo       Up 5 days (healthy)\nrabbitmq    Up 5 days (healthy)\nredis       Up 5 days (healthy)\nsqlserver   Up 5 days (healthy)"], "migration": ["scripts/db.sh \"SELECT MigrationId FROM __EFMigrationsHistory\"", "MigrationId\n-----------\n20261119091602_Sprint1Identity\n20261119094104_Sprint2Banking\n20261119100446_Sprint3Erp\n20261119103921_Sprint6Telemetry\n20261119142459_ProfilePhoto\n20261123120841_DashboardVersion"], "tablolar": ["scripts/db.sh -f docs/demo-sorgulari.sql", "1) Tablolar ve satır sayıları\nTablo                   |Satir\n------------------------|--------------------\n__EFMigrationsHistory   |                   6\nAspNetUserClaims        |                   0\nAspNetUserLogins        |                   0\nAspNetUsers             |                   3\nAspNetUserTokens        |                   0\nBankAccounts            |                   3\nBankConnections         |                   2\nBankTransactions        |                  58\nCompanies               |                   1\nCurrentAccounts         |                   7\nDataProtectionKeys      |                   1\nInvitations             |                   2\nMatchAudits             |                  38\nOutboxMessages          |                  37\nRefreshTokens           |                   9\n…"], "tekil": ["scripts/db.sh \"SELECT name, is_unique FROM sys.indexes WHERE name = 'IX_BankTransactions_BankAccountId_BankReference'\"", "name|is_unique\n----|---------\nIX_BankTransactions_BankAccountId_BankReference|1"], "sirket": ["scripts/db.sh \"SELECT t.name FROM sys.columns c JOIN sys.tables t ON t.object_id = c.object_id WHERE c.name = 'CompanyId'\"", "name\n----\nAspNetUsers\nBankAccounts\nBankConnections\nBankTransactions\nCurrentAccounts\nInvitations\nMatchAudits\nOutboxMessages"]};
+  defs.term = async function (el, wait, arg) {
+    var t = TERM[arg || "tablolar"], out = $(".term code", el);
+    out.innerHTML = "";
+    function span(cls, text) { var x = document.createElement("span"); if (cls) x.className = cls; x.textContent = text; out.appendChild(x); return x; }
+    span("tp", "~/kasa $ ");
+    var cmd = span("tc", ""), caret = span("tk", "");
+    await wait(400);
+    for (var i = 0; i < t[0].length; i += 2) { cmd.textContent = t[0].slice(0, i + 2); await wait(16); }
+    caret.remove();
+    await wait(350);
+    var lines = t[1].split("\n");
+    for (var j = 0; j < lines.length; j++) { span("", "\n" + lines[j]); await wait(45); }
+    span("tp", "\n~/kasa $ "); span("tk", "");
+  };
+
   var players = $$("[data-scene]").map(function (el) { return scene(el, defs[el.dataset.scene]); });
   function byName(n) { return players.filter(function (p) { return p.el.dataset.scene === n; })[0]; }
 
@@ -1290,6 +1277,7 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
   options(byName("queue"), "q");
   options(byName("idem"), "i");
   options(byName("board"), "s");
+  options(byName("term"), "t");
 
   /* Usage tour: each step is a short recording from the running demo; on the slide they play in turn. */
   var tour = $("[data-tour]"), tSteps = $$(".tour-step", tour), tVids = $$("video", tour), tUrl = $("#tour-url"), tPause = $("#tour-pause");
@@ -1323,38 +1311,6 @@ type.<i>SetQueryFilter</i>(Expression.Lambda(
   tPause.addEventListener("click", tourToggle);
   players.push({ el: tour, play: function () { tourOn = true; tourShow(0, !reduced); }, stop: function () { tourOn = false; tVids.forEach(function (v) { v.pause(); }); } });
 
-  /* Failure matrix: what keeps working when one part is off. */
-  var ok = ["ok", "Çalışır"];
-  var fail = {
-    erp: { n: "ERP", c: [ok, ok, ok, ["warn", "Bekler, 5 kez dener"]],
-      t: "Mesaj bekleme kuyruğunda döner. ERP bu sırada açılırsa aktarılır; açılmazsa hareket “aktarılamadı” olur, kişi yeniden gönderir.",
-      p: "While_the_ERP_is_down_exports_wait_and_go_through_when_it_is_back" },
-    rabbit: { n: "RabbitMQ", c: [ok, ok, ok, ["warn", "Outbox’ta bekler"]],
-      t: "Satırlar veritabanında bekler, hiçbiri kaybolmaz. RabbitMQ dönünce yayıncı kaldığı yerden gönderir.",
-      p: "While_RabbitMQ_is_down_the_outbox_keeps_the_messages_and_sends_them_later" },
-    redis: { n: "Redis", c: [["warn", "Çalışır, sınır süreçte"], ["warn", "Kilitsiz, çift kayıt yok"], ["warn", "Önbelleksiz, 325 ms"], ok],
-      t: "Kilit, önbellek ve giriş sınırının yazılı bir “Redis yoksa” cevabı var. Çift kayıt oluşmaz, panel yavaşlar; sağlık durumu degraded olur.",
-      p: "With_Redis_down_concurrent_syncs_still_store_each_movement_once" },
-    mongo: { n: "MongoDB", c: [ok, ["warn", "Arşivsiz sürer"], ok, ok],
-      t: "Ham cevap arşivi atlanır, uyarı loglanır. Sunucu seçme süresi 1 saniye, yani banka çağrısı başına en çok 1 saniye gecikir.",
-      p: "Api_without_Redis_and_MongoDB_is_degraded_not_down" },
-    bank: { n: "Banka", c: [ok, ["bad", "Başarısız, sonra telafi"], ok, ok],
-      t: "Hata ve son senkron zamanı bağlantıda görünür, bağlantı etkin kalır. Sonraki senkron kaçanları alır.",
-      p: "A_bank_that_is_down_records_the_error_and_the_next_sync_catches_up" }
-  };
-  var failOpts = $("#fail-opts");
-  Object.keys(fail).forEach(function (k) {
-    failOpts.insertAdjacentHTML("beforeend", '<button class="opt" type="button" data-f="' + k + '" aria-pressed="false">' + fail[k].n + "</button>");
-  });
-  function pickFail(k) {
-    $$(".opt", failOpts).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === k)); });
-    var f = fail[k];
-    $("#fail-row").innerHTML = f.c.map(function (x, i) { return '<td><span class="pill ' + x[0] + '" style="animation:logIn 240ms ' + i * 70 + 'ms both">' + x[1] + "</span></td>"; }).join("");
-    $("#fail-note").textContent = f.t;
-    $("#fail-proof").textContent = "Test: " + f.p;
-  }
-  failOpts.addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) pickFail(b.dataset.f); });
-  pickFail("erp");
 
   /* Deck */
   var slides = $$(".slide"), counter = $(".counter"), progress = $(".progress"), prevBtn = $(".prev"), nextBtn = $(".next");

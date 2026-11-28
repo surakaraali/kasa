@@ -31,7 +31,7 @@ yazmayı unutmasıyla olur. Ya da bir id tahmin edilip URL'ye yazıldığında (
 - Bir şirketin verisini topluca dışarı almak ya da silmek, ayrı veritabanına göre daha zor.
 - Filtre her sorguya bir şart ekliyor. `CompanyId` sütunlarında index olması bu yüzden önemli.
 
-## Mülakatta
+## Kısaca
 "İzolasyonu her geliştiricinin hatırlamasına bırakmadım. EF Core'un global sorgu filtresi okumayı, SaveChanges'teki
 kontrol yazmayı koruyor. Şirket kimliği sadece token'dan geliyor. Bilinmiyorsa hiçbir şey dönmüyor. Bunları test ettim:
 başka şirketin id'si 404 veriyor, başka şirkete yazma denemesi hata veriyor."

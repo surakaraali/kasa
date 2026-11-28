@@ -36,7 +36,7 @@ aynı işlemde. MongoDB'ye değil SQL'e yazıldı, çünkü denetim kaydı kaybo
 - Banka masrafları ve ERP'de kartı olmayan karşı taraflar "eşleşmeyenler" ekranına düşüyor.
 - Kurallar saf bir fonksiyon (`Matching.Decide`), veritabanı olmadan birim testli.
 
-## Mülakatta
+## Kısaca
 "Eşleştirmede doğruluğu kapsama tercih ettim: bir kural ancak tek bir cari kalıyorsa karar veriyor, iki ipucu çelişirse kişiye
 bırakıyor. Elle eşlemede rowversion ile iyimser eşzamanlılık kullandım; iki kişi aynı hareketi değiştirirse ikincisi 409 alıyor,
 kimse kimsenin kararını sessizce ezmiyor."

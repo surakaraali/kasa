@@ -8,9 +8,9 @@ ve her iddia bir testle ya da ölçümle kanıtlandı.
 
 | Ben | Claude Code |
 |---|---|
-| Problemi ve kapsamı seçtim (iş ilanındaki teknolojiler, nakit yönetimi) | Planı, sprintleri, veri modelini ve hata senaryoları tablosunu önerdi |
+| Problemi ve kapsamı seçtim (öğrenmek istediğim teknolojiler, nakit yönetimi) | Planı, sprintleri, veri modelini ve hata senaryoları tablosunu önerdi |
 | Planı okuyup onayladım; adı, demo yerini, depo görünürlüğünü, maliyet sınırını (asistanda ucuz model) ben belirledim | Onaylanan plana göre kodu, testleri ve karar notlarını yazdı |
-| Her sprint sonunda soruları çalıştım ([sorular.md](sorular.md)) | Her sprint için "mülakatta sorulursa" soruları ve ipuçlarını hazırladı |
+| Her sprint sonunda soruları çalıştım ([sorular.md](sorular.md)) | Her sprint için kendimi sınayacağım soruları ve ipuçlarını hazırladı |
 | Sonuçları gözden geçirdim, yön değiştirmek istediğimde durdurup yeniden yönlendirdim | Testleri çalıştırdı, ekranları tarayıcıda denedi, CI'ı yeşil tutmadan ilerlemedi |
 | Anahtarları ve şifreleri kendim girdim | Hiçbir gerçek anahtar ya da şifre girmedi; sadece test değerleri |
 
