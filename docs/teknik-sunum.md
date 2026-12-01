@@ -182,10 +182,8 @@ Dürüst ol, sorulursa:
 
 Akış ve komutlar [demo.md](demo.md) içinde; sunumda 9. adımı (ERP'yi kapat) ve gerekirse 10. adımı (Redis'i kapat) göster.
 
-- Ekran paylaşımında demoyu `http://localhost:3000` adresinden göster. Canlı adres Cloudflare'den geçiyor ve 10 saniyede
-  yaklaşık 20 API isteğini aşan adresi kısa süre bekletiyor; normal hızda gezinmede bu sınıra gelinmiyor.
+- Ekran paylaşımında demoyu `http://localhost:3000` adresinden göster.
 - Sunumdan önce Docker ve demo ayakta olsun, veri temiz olsun (`scripts/demo.sh reset`, ardından `scripts/demo-seed.sh`).
-  Canlı adresten göstereceksen iki komutun başına da `KASA_PUBLIC_URL=https://kasa.surakaraali.dev` ekle.
 - ERP kapalıyken 5 deneme 10 saniye arayla yapılıyor. ERP'yi yaklaşık 40 saniye içinde aç, yoksa hareket "aktarılamadı"
   olur ve yeniden göndermen gerekir.
 - Demo açılmazsa 4. slayttaki kayıtlar uygulamanın kendisini, 11. ve 13. slayttaki sahneler ERP kapalıyken olanı gösterir.

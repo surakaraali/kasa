@@ -4,7 +4,7 @@
 #   scripts/demo.sh reset   stop, empty the Kasa database, start again
 #   scripts/demo.sh stop    stop the .NET services and the web app (Docker keeps running)
 #   scripts/demo.sh web     rebuild and restart only the web app
-# With KASA_PUBLIC_URL=https://kasa.surakaraali.dev the open banking flow uses that address (see scripts/tunnel.sh),
+# With KASA_PUBLIC_URL=<https address> (the demo behind a public address) the open banking flow uses that address,
 # and opening a new company needs the sign-up code in .demo/kayit-kodu.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -53,7 +53,7 @@ case "${1:-start}" in
   *) echo "kullanım: scripts/demo.sh [start|reset|stop|web]"; exit 1 ;;
 esac
 
-# Behind a public address (scripts/tunnel.sh), the open banking flow must use it instead of localhost.
+# Behind a public address, the open banking flow must use it instead of localhost.
 if [[ -n "${KASA_PUBLIC_URL:-}" ]]; then
   export Web__BaseUrl="$KASA_PUBLIC_URL"
   export Banks__AcikBank__PublicUrl="$KASA_PUBLIC_URL/acikbank"

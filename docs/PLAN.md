@@ -249,7 +249,7 @@ Her sprint şu adımlarla kapanır:
 - [x] Giriş, kayıt ve davet ekranları yeniden tasarlandı
 - [x] Teknik sunumun site hâli
 - [x] Demo videosu (2 dk 35 sn, 13 adım, Türkçe açıklamalı) ve hazır demo şirketi (`scripts/demo-seed.sh`)
-- [x] kasa.surakaraali.dev: Cloudflare Tunnel (`scripts/tunnel.sh`); sadece web dışarıda, banka onay sayfası ve ERP fiş sayfası onun arkasında; genel adresten açık bankacılık akışı denendi
+- [x] Cloudflare Tunnel ile genel adresten demo; sadece web dışarıda, genel adresten açık bankacılık akışı denendi (sonradan kaldırıldı, demo yerelde çalışıyor)
 - [x] Prova, sorular üzerinden
 - [x] Medium yazıları; en sonda depoyu herkese açmak
 - **Çıktı:** proje anlatılmaya hazır: sunum, demo ve yazılar
